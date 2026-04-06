@@ -13,6 +13,10 @@ As of the end of 2024, there are also other plugins  exist that make it easier t
 
 The main difference between this plugin and these other plugins is that this plugin allows you to compile QMD files as they are, without exporting them to another folder. In this regard, it is more similar to the Pandoc plugin.
 
+It also bridges Quarto Mermaid fences such as ` ```{mermaid} ` into visual
+Mermaid previews inside Obsidian Reading View and Live Preview while preserving
+the original `.qmd` source syntax.
+
 ---
 
 ## Version History
@@ -115,4 +119,3 @@ To contribute or customize the plugin:
 
 Alternatively, clone the repository directly into your plugins folder. After installing dependencies, run `npm run dev` to enable watch mode for live compilation.  
 Reload Obsidian (`Ctrl + R`) to view updates.
-

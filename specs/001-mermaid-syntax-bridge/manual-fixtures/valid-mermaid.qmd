@@ -1,0 +1,17 @@
+# Mermaid Syntax Bridge Fixture
+
+This fixture validates supported Quarto Mermaid rendering in `.qmd`.
+
+```{mermaid}
+flowchart LR
+    Source --> Preview
+    Preview --> Obsidian
+```
+
+```{mermaid caption="Bridge example"}
+sequenceDiagram
+    participant User
+    participant Plugin
+    User->>Plugin: Open qmd note
+    Plugin->>User: Render Mermaid preview
+```

@@ -9,6 +9,7 @@ import {
 } from 'obsidian';
 import { spawn, ChildProcess } from 'child_process';
 import * as path from 'path';
+import { MermaidPreviewModeBridge } from './rendering/previewModeHooks';
 
 interface QmdPluginSettings {
   quartoPath: string;
@@ -27,6 +28,7 @@ const DEFAULT_SETTINGS: QmdPluginSettings = {
 export default class QmdAsMdPlugin extends Plugin {
   settings: QmdPluginSettings;
   activePreviewProcesses: Map<string, ChildProcess> = new Map();
+  mermaidPreviewBridge: MermaidPreviewModeBridge;
 
   async onload() {
     console.log('Plugin is loading...');
@@ -37,6 +39,9 @@ export default class QmdAsMdPlugin extends Plugin {
       if (this.settings.enableQmdLinking) {
         this.registerQmdExtension();
       }
+
+      this.mermaidPreviewBridge = new MermaidPreviewModeBridge(this);
+      this.mermaidPreviewBridge.install();
 
       this.addSettingTab(new QmdSettingTab(this.app, this));
       console.log('Settings tab added successfully');

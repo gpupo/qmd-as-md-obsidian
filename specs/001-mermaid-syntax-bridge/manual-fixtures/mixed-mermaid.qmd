@@ -1,0 +1,20 @@
+# Mixed Mermaid Fixture
+
+This fixture validates fallback and mixed-content behavior.
+
+```{mermaid}
+flowchart TD
+    Valid --> Diagram
+```
+
+```{mermaid}
+flowchart TD
+    Broken ->
+```
+
+```{mermaid}
+```
+
+```{python}
+print("This block must not render as Mermaid")
+```

@@ -5,6 +5,8 @@
 # npm
 node_modules
 package-lock.json
+*.log
+.env*
 
 # build
 main.js
@@ -12,3 +14,8 @@ styles.css
 *.js.map
 data.json
 release.zip
+dist
+build
+
+# misc
+.DS_Store
